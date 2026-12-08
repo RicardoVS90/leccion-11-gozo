@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
    <p>¿Alguna vez te enteraste de una noticia tan buena que no podías guardarla? Esta semana descubrimos cómo los ángeles y los pastores compartieron la mejor noticia de la historia. <b>Lucas 2:1-20</b></p>
    <span class="msg">⭐ Adoramos a Dios cuando aceptamos el don de su Hijo.</span>
    <nav class="nav" aria-label="Secciones">
-    <a href="#historia">Historia</a><a href="#versiculo">Versículo</a><a href="#ordena">Ordena</a><a href="#preguntas">Preguntas</a><a href="#acertijo">Acertijo</a><a href="#mision">Misión</a><a href="#comparte">Comparte</a>
+    <a href="#historia">Historia</a><a href="#versiculo">Versículo</a><a href="#ordena">Ordena</a><a href="#preguntas">Preguntas</a><a href="#acertijo">Acertijo</a><a href="#mision">Misión</a><a href="#comparte">Comparte</a><a href="#resumen">Resumen</a>
    </nav>
   </div>
   <div class="heroimg"><img src="img/escena-3-pesebre.jpg" alt="Los pastores adoran al niño Jesús en el pesebre junto a María y José"></div>
@@ -194,6 +194,41 @@ footer{font-size:14px;color:var(--soft);text-align:center;padding:28px 16px 120p
     <div class="row"><button class="btn" id="scopy">Copiar mensaje</button><span id="smsgok" style="font-weight:800"></span></div>
    </div>
    <div class="post" aria-live="polite"><span class="s">⭐</span><div class="big" id="pto">¡Hola!</div><p id="pmsg"></p><p style="font-style:italic">“Porque tanto amó Dios al mundo, que dio a su Hijo unigénito...” Juan 3:16</p><p id="pfrom" style="font-weight:800"></p></div>
+  </div>
+ </div>
+</section>
+<style>
+.sum{position:relative;overflow:hidden;text-align:center}
+.sum .stars{opacity:.9}
+.bigstar{width:90px;height:90px;margin:0 auto 6px;filter:drop-shadow(0 0 18px rgba(246,185,40,.8));animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.08)}}
+.sum h2{color:#fff}.sum .lead{max-width:640px;margin:0 auto 26px;color:#e8e4f5;font-size:18px}
+.learn{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;text-align:left;position:relative}
+.lc{flex:1 1 280px;max-width:420px;background:rgba(255,255,255,.08);border:1px solid rgba(246,185,40,.35);border-radius:20px;padding:18px}
+.lc .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2a1d00;font:800 22px "Baloo 2";margin-bottom:8px}
+.lc h3{color:#ffe6a3;margin:0 0 4px}.lc p{margin:0;color:#f3efe4;font-size:16px}
+.heart{margin:28px auto 0;max-width:680px;background:#fff7e6;color:#1f2340;border-radius:24px;padding:24px;position:relative}
+.heart .k{font:800 clamp(22px,3.4vw,30px)/1.2 "Baloo 2";color:var(--earth);margin:0 0 10px}
+.pray{font-style:italic;font-size:18px;line-height:1.7;margin:10px 0 16px}
+</style>
+<section class="band night sum" id="resumen">
+ <div class="stars"></div>
+ <div class="wrap" style="position:relative">
+  <svg class="bigstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l12 30 32 3-24 21 7 32-27-17-27 17 7-32L6 37l32-3z" fill="#f6b928"/><path d="M50 4l12 30 32 3-24 21 7 32-27-17z" fill="#ffd45e"/></svg>
+  <h2>Lo que aprendimos hoy</h2>
+  <p class="lead">Aquella noche en Belén, Dios le hizo al mundo el regalo más grande de todos. Esto es lo que guardamos en el corazón:</p>
+  <div class="learn">
+   <div class="lc"><span class="n">1</span><h3>Dios cumple sus promesas</h3><p>Muchos años antes, Dios había prometido que el Salvador nacería en Belén. ¡Y así pasó! Lo que Dios promete, lo cumple.</p></div>
+   <div class="lc"><span class="n">2</span><h3>Jesús vino con humildad</h3><p>El Rey del cielo no nació en un palacio, sino en un establo, y durmió en un pesebre. Así todos, grandes y chicos, podemos acercarnos a él.</p></div>
+   <div class="lc"><span class="n">3</span><h3>La buena noticia es para ti</h3><p>El ángel anunció “gran gozo para todo el pueblo”. Eso incluye a tu familia, a tus amigos… ¡y a ti!</p></div>
+   <div class="lc"><span class="n">4</span><h3>Adoramos al recibir su regalo</h3><p>Los pastores corrieron a ver a Jesús y lo adoraron. Nosotros también adoramos a Dios cuando aceptamos a Jesús, el don de su Hijo.</p></div>
+   <div class="lc"><span class="n">5</span><h3>Las buenas noticias se comparten</h3><p>Los pastores no pudieron quedarse callados. Esta semana, tú también puedes contarle a alguien que Jesús vino a salvarnos.</p></div>
+  </div>
+  <div class="heart">
+   <p class="k">“Porque tanto amó Dios al mundo, que dio a su Hijo unigénito…” <small style="font-size:16px">Juan 3:16</small></p>
+   <p class="lbl">Oremos juntos</p>
+   <p class="pray">Querido Jesús: gracias por venir a este mundo como un bebé para salvarme. Te recibo en mi corazón como el mejor regalo. Ayúdame a vivir con tu alegría y a contarles a otros la buena noticia, como lo hicieron los pastores. Amén.</p>
+   <button class="btn" id="fin">🙏 ¡Amén! Terminé la lección</button>
   </div>
  </div>
 </section>
@@ -350,6 +385,7 @@ function sdraw(){$('#pto').textContent='¡Hola'+($('#sto').value?', '+$('#sto').
 ['sto','smsg','sfrom'].forEach(id=>$('#'+id).addEventListener('input',sdraw));sdraw();
 $('#scopy').onclick=async()=>{const t=`${$('#pto').textContent}\n${$('#smsg').value}\n“Porque tanto amó Dios al mundo, que dio a su Hijo unigénito, para que todo el que cree en él no se pierda, sino que tenga vida eterna” (Juan 3:16).\n${$('#pfrom').textContent}`;try{await navigator.clipboard.writeText(t);$('#smsgok').textContent='¡Copiado!';if(!store.get('l11-s',false)){store.set('l11-s',true);add(2,'¡Como los pastores, compartes la buena noticia!')}}catch(e){$('#smsgok').textContent='No se pudo copiar; selecciona el texto de la tarjeta.'}};
 
+$('#fin').onclick=()=>{lamb.classList.add('pray');setTimeout(()=>lamb.classList.remove('pray'),2500);if(!store.get('l11-fin',false)){store.set('l11-fin',true);add(5,'¡Terminaste la lección! Jesús es el mejor regalo. 🎁')}else say('¡Amén! Que tengas una semana llena del gozo de Jesús. 🐑')};
 /* Ayudas y pistas */
 const HELP={v:['¿Cómo se juega? · Versículo','<p>Las palabras de Juan 3:16 están mezcladas. Tócalas <b>en el orden correcto</b>, una por una, y el versículo se irá formando arriba.</p><p>Si tocas una palabra equivocada, se sacude. ¡No pasa nada, prueba otra!</p><p>¿Te trabaste? Toca <b>💡 Pista</b>: la primera vez te digo cómo empieza la palabra; la segunda, la ilumino para ti.</p>'],
  o:['¿Cómo se juega? · Ordena la historia','<p>Usa <b>▲</b> para subir y <b>▼</b> para bajar cada suceso, hasta que queden en el orden en que pasaron.</p><p>Cuando creas que está listo, toca <b>¡Revisar!</b></p><p>Con <b>💡 Pista</b> te muestro cuál está fuera de lugar y cuál debería ir ahí.</p>'],
