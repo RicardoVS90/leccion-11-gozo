@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gozo para ti y para mí</title>
+<meta name="description" content="Lección interactiva de Escuela Sabática para niños de 10 a 12 años sobre el nacimiento de Jesús y el anuncio a los pastores (Lucas 2). Incluye la historia ilustrada con escenas para tocar, juego del versículo Juan 3:16, ordenar la historia, preguntas, crucigrama y una misión semanal, con botones de ayuda y pistas en cada juego. Un corderito mascota llamado Copito anima a orar, leer la Biblia y conocer a Dios, ganando estrellas.">
+<meta name="theme-color" content="#14234a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, alegre, de aula infantil; frases cortas y preguntas directas.
+   IDEA: una noche estrellada sobre Belén, como el cielo que vieron los pastores; cada sección es un "pergamino" bajo la estrella.
+   PICTURE: las ilustraciones originales del folleto, a lo ancho, con puntos brillantes para tocar; Copito el corderito siempre a mano.
+   COLOUR and TYPE: azul noche #14234a, oro de estrella #f6b928, tierra de establo #c8743a, pergamino #fff7e6; Baloo 2 + Nunito.
+   LAYOUT: bandas a todo el ancho que alternan noche y pergamino; contenido hasta 1000px; todo apila en el teléfono. */
+:root{color-scheme:light dark;--night:#14234a;--night2:#0d1834;--gold:#f6b928;--earth:#c8743a;--grass:#3f8f4a;
+--bg:light-dark(#fff7e6,#121a30);--card:light-dark(#ffffff,#1c2747);--ink:light-dark(#1f2340,#f3efe4);--soft:light-dark(#5b5f78,#b9bdd3);--line:light-dark(#ecdcbc,#2d3a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.btn{font:800 17px Nunito,sans-serif;min-height:46px;padding:10px 18px;border-radius:999px;border:0;background:var(--gold);color:#2a1d00;cursor:pointer;box-shadow:0 3px 0 #b8840d}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b8840d}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,35,74,.12)}
+.night{background:radial-gradient(ellipse at 70% 0%,#2b4183 0%,var(--night) 50%,var(--night2) 100%);color:#fff7e6}
+.lbl{font-weight:800;color:var(--earth);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-bottom:0}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 60%,#fff,transparent),radial-gradient(2px 2px at 55% 15%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 80% 40%,#fff,transparent),radial-gradient(2px 2px at 92% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 35%,#fff,transparent)}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tag{display:inline-block;background:var(--gold);color:#2a1d00;font:800 16px "Baloo 2",sans-serif;padding:2px 14px;border-radius:999px;margin-bottom:10px}
+.hero h1{font-size:clamp(42px,8vw,76px);color:#fff}
+.hero p{max-width:640px;margin:.2em 0 1em;color:#e8e4f5}
+.msg{display:inline-block;background:rgba(255,255,255,.1);border:2px dashed var(--gold);border-radius:16px;padding:10px 16px;font-weight:800;color:#ffe6a3}
+.heroimg{margin-top:20px;border-radius:24px 24px 0 0;overflow:hidden;line-height:0;box-shadow:0 -10px 40px rgba(246,185,40,.25)}
+.heroimg img{width:100%;height:auto;display:block}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.nav a{color:#fff7e6;font-weight:800;text-decoration:none;font-size:15px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+</style>
+<header class="band night hero" id="inicio">
+ <div class="stars"></div>
+ <div class="wrap hgrid">
+  <div>
+   <span class="tag">Lección 11 · 15 de diciembre</span>
+   <h1>Gozo para ti y para mí</h1>
+   <p>¿Alguna vez te enteraste de una noticia tan buena que no podías guardarla? Esta semana descubrimos cómo los ángeles y los pastores compartieron la mejor noticia de la historia. <b>Lucas 2:1-20</b></p>
+   <span class="msg">⭐ Adoramos a Dios cuando aceptamos el don de su Hijo.</span>
+   <nav class="nav" aria-label="Secciones">
+    <a href="#historia">Historia</a><a href="#versiculo">Versículo</a><a href="#ordena">Ordena</a><a href="#preguntas">Preguntas</a><a href="#acertijo">Acertijo</a><a href="#mision">Misión</a><a href="#comparte">Comparte</a>
+   </nav>
+  </div>
+  <div class="heroimg"><img src="img/escena-3-pesebre.jpg" alt="Los pastores adoran al niño Jesús en el pesebre junto a María y José"></div>
+ </div>
+</header>
+
+<style>
+.scenes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.scene{flex:0 0 100%;scroll-snap-align:start}
+.pic{position:relative;border-radius:20px;overflow:hidden;line-height:0;border:4px solid var(--line)}
+.pic img{width:100%;height:auto;display:block}
+.hs{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.hs::before{content:'✦';width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--gold);color:#2a1d00;font:800 15px/26px "Baloo 2";animation:pulse 2s infinite;box-shadow:0 0 0 0 rgba(246,185,40,.7)}
+.hs.seen::before{animation:none;background:#fff;content:'✓'}
+.hideh .hs{display:none}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(246,185,40,0)}100%{box-shadow:0 0 0 0 rgba(246,185,40,0)}}
+.tip{min-height:56px;margin:12px 0;padding:12px 16px;border-radius:14px;background:light-dark(#fff1cf,#2a3558);font-weight:700}
+.story p{margin:.5em 0}.think{border-left:5px solid var(--gold);padding-left:14px;font-style:italic;color:var(--soft)}
+.snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.dots{display:flex;gap:8px}.dots span{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--gold)}
+</style>
+<section class="band" id="historia">
+ <div class="wrap">
+  <h2>La historia en 3 escenas</h2>
+  <div class="row" style="justify-content:space-between"><p class="lbl" style="margin:0">Toca los círculos brillantes ✦ de cada dibujo para descubrir detalles.</p><button class="btn ghost" id="htog">Ocultar círculos</button></div><p class="think" style="margin-top:14px">💭 Piensa en una ocasión cuando te enteraste de muy buenas noticias. ¿Pudiste guardarlas para ti solo? ¿Cómo las compartiste con tus amigos y tu familia? Mientras lees, fíjate cómo los ángeles y los pastores compartieron la buena noticia, y piensa cómo podrías contarla tú hoy. <b>(Lucas 2:1-20; El Deseado de todas las gentes, pp. 29-33)</b></p>
+  <div class="scenes" id="scenes"></div>
+  <div class="snav"><button class="btn ghost" id="prev">← Anterior</button><div class="dots" id="dots"></div><button class="btn" id="next">Siguiente →</button></div>
+ </div>
+</section>
+
+<style>
+.verse{font:800 clamp(20px,3vw,26px)/1.4 "Baloo 2",sans-serif}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--gold);text-align:center;color:var(--earth)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:800 16px Nunito;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.ok{background:#d9f2dc;border-color:var(--grass);color:#1b4d23}.chip.bad{animation:shake .3s}.chip[disabled]{opacity:.35}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.help{font:800 15px Nunito;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #7b5cd6;background:light-dark(#f1ecff,#2b2550);color:light-dark(#4b2fa8,#d9ccff);cursor:pointer}
+.chip.hint{border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,185,40,.6);animation:pulse 1.2s infinite}
+.hintbox{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#f1ecff,#2b2550);font-weight:700}
+.hintbox:empty{display:none}
+.order li.hint{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,185,40,.5)}
+</style>
+<section class="band night" id="versiculo">
+ <div class="wrap">
+  <h2>Versículo para memorizar</h2>
+  <div class="card" style="color:var(--ink)">
+   <p class="lbl">Juan 3:16 · Toca las palabras en el orden correcto</p>
+   <p class="verse" id="vtext"></p>
+   <div class="chips" id="vchips"></div>
+   <div class="row"><button class="help" data-help="v">❓ ¿Cómo se juega?</button><button class="help" id="vhint">💡 Pista</button><button class="btn ghost" id="vreset">Empezar de nuevo</button><span id="vmsg" style="font-weight:800"></span></div><p class="hintbox" id="vhb"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.order{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.order li{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.order li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a1d00;display:grid;place-items:center}
+.order li span{flex:1}.order li button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--line);color:var(--ink);font-size:18px;cursor:pointer}
+.order.done li{border-color:var(--grass)}
+</style>
+<section class="band" id="ordena">
+ <div class="wrap">
+  <h2>Ordena la historia</h2>
+  <p>Usa las flechas para poner los sucesos en el orden en que ocurrieron.</p>
+  <ol class="order" id="olist"></ol>
+  <div class="row"><button class="btn" id="ocheck">¡Revisar!</button><button class="help" data-help="o">❓ ¿Cómo se juega?</button><button class="help" id="ohint">💡 Pista</button><span id="omsg" style="font-weight:800"></span></div><p class="hintbox" id="ohb"></p>
+ </div>
+</section>
+
+<style>
+.qopts{display:grid;gap:8px;margin:12px 0}
+.qopt{text-align:left;font:700 17px Nunito;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.qopt.ok{background:#d9f2dc;border-color:var(--grass);color:#1b4d23}.qopt.no{background:#fbe0dc;border-color:#d0533f;color:#7a2216}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+</style>
+<section class="band" id="preguntas" style="background:light-dark(#fdeccc,#18223f)">
+ <div class="wrap">
+  <h2>¿Cuánto recuerdas?</h2>
+  <div class="card" id="quiz"></div>
+ </div>
+</section>
+
+<style>
+.cw{display:grid;gap:12px;margin:14px 0}
+.cw label{display:grid;gap:4px;font-weight:700}
+.cells{display:flex;gap:4px;flex-wrap:wrap}
+.cells input{width:44px;height:48px;text-align:center;font:800 22px "Baloo 2";text-transform:uppercase;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.cells.ok input{border-color:var(--grass);background:#d9f2dc;color:#1b4d23}
+.col{font:700 18px/1.6 Nunito;background:var(--card);border-radius:16px;padding:16px;border:2px dashed var(--line)}
+</style>
+<section class="band" id="acertijo">
+ <div class="wrap">
+  <h2>Acertijo: gozosos le adoramos</h2>
+  <p>Al siguiente versículo de la Biblia le faltan tres palabras. ¿Puedes descubrirlas con las pistas y completar el crucigrama? Cuando termines, descubrirás lo que hacemos con gozo porque compartimos la herencia de los santos.</p>
+  <div class="col" id="colv">“Para que andéis como es digno del Señor, a fin de agradarle en todo, para que fructifiquéis en toda buena obra, y crezcáis en el conocimiento de Dios. Fortaleceos con todo poder, conforme a la potencia de su gloria, para que tengáis paciencia y longanimidad; y con gozo deis <span class="blank" id="b0">?</span> <span class="blank" id="b1">?</span> <span class="blank" id="b2">?</span> que nos hizo aptos para participar de la herencia de los santos en luz” (Colosenses 1:10-12).</div>
+  <div class="cw" id="cw"></div>
+  <div class="row"><button class="help" data-help="c">❓ ¿Cómo se juega?</button><button class="help" id="chint">💡 Pista</button></div><p class="hintbox" id="chb"></p>
+ </div>
+</section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;margin-top:14px}
+.day{background:var(--card);border-radius:18px;padding:14px 16px;border:3px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.day h3{margin:0;color:var(--earth)}.day p{margin:0;font-size:16px}
+.day.done{border-color:var(--grass);background:light-dark(#eef9ef,#1d3527)}
+.day button{align-self:flex-start;margin-top:auto}
+</style>
+<section class="band night" id="mision">
+ <div class="wrap">
+  <h2>Misión de la semana</h2>
+  <p>Cada día que completes, Copito recibe estrellas. ¡Llega a 30 ⭐ para que brille como la estrella de Belén!</p>
+  <div class="days" id="days" style="color:var(--ink)"></div>
+ </div>
+</section>
+
+<style>
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.share{grid-template-columns:minmax(0,1fr)}}
+.share textarea,.share input{width:100%;font:16px Nunito;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.post{background:linear-gradient(160deg,#1e3268,#14234a);color:#fff7e6;border-radius:22px;padding:24px;min-height:220px;position:relative;overflow:hidden}
+.post .big{font:800 26px/1.15 "Baloo 2";color:var(--gold)}.post .s{position:absolute;right:16px;top:10px;font-size:40px}
+footer{font-size:14px;color:var(--soft);text-align:center;padding:28px 16px 120px}
+</style>
+<section class="band" id="comparte">
+ <div class="wrap">
+  <h2>Comparte la buena noticia</h2>
+  <p>Los pastores no pudieron quedarse callados. Escribe una tarjeta para alguien a quien quieras contarle de Jesús.</p>
+  <div class="share">
+   <div style="display:grid;gap:10px">
+    <label class="lbl" for="sto">Para:</label><input id="sto" placeholder="Nombre de tu amigo o familiar">
+    <label class="lbl" for="smsg">Tu buena noticia:</label><textarea id="smsg" rows="4">¡Jesús nació para salvarte a ti también! Dios te ama tanto que te dio su mejor regalo.</textarea>
+    <label class="lbl" for="sfrom">De:</label><input id="sfrom" placeholder="Tu nombre">
+    <div class="row"><button class="btn" id="scopy">Copiar mensaje</button><span id="smsgok" style="font-weight:800"></span></div>
+   </div>
+   <div class="post" aria-live="polite"><span class="s">⭐</span><div class="big" id="pto">¡Hola!</div><p id="pmsg"></p><p style="font-style:italic">“Porque tanto amó Dios al mundo, que dio a su Hijo unigénito...” Juan 3:16</p><p id="pfrom" style="font-weight:800"></p></div>
+  </div>
+ </div>
+</section>
+<footer>Ilustraciones: Guía de Estudio de la Biblia para Menores, Año C, 4.º trimestre, lección 11 (Justinen Creative Group). Textos de Lucas 2: Reina-Valera 1909, ortografía actualizada; Juan 3:16: NVI. Las estrellas de Copito se guardan solo en este dispositivo.</footer>
+
+<style>
+.pet{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:12px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.pet>*{pointer-events:auto}
+.bubble{max-width:270px;background:#fff;color:#1f2340;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.bubble[hidden]{display:none}
+.petrow{display:flex;align-items:flex-end;gap:8px}
+.acts{display:flex;flex-direction:column;gap:6px}
+.act{font:800 14px Nunito;min-height:44px;padding:6px 12px;border-radius:999px;border:0;cursor:pointer;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.a1{background:#7b5cd6}.a2{background:var(--earth)}.a3{background:var(--grass)}
+.lamb{width:96px;height:96px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.lamb svg{width:100%;height:100%;overflow:visible}
+.lamb.hop svg{animation:hop .6s 2}@keyframes hop{50%{transform:translateY(-14px)}}
+.score{position:absolute;left:-6px;top:-6px;background:var(--gold);color:#2a1d00;font:800 13px Nunito;padding:2px 8px;border-radius:99px}
+.lamb .closed{display:none}.lamb.pray .closed{display:inline}.lamb.pray .open{display:none}
+.lamb .halo{opacity:0;transition:opacity .5s}.lamb.shine .halo{opacity:1}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,15,35,.6);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(520px,100%);max-height:88vh;overflow:auto}
+.ring{font:800 44px "Baloo 2";color:var(--earth);text-align:center}
+.flip{display:grid;gap:8px}.fc{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--bg);text-align:left;font:700 16px Nunito;color:var(--ink);min-height:48px}
+@media(max-width:600px){.lamb{width:76px;height:76px}.act{font-size:13px;padding:6px 10px}.bubble{max-width:210px}}
+</style>
+<div class="pet" aria-live="polite">
+ <div class="bubble" id="bub">¡Hola! Soy <b>Copito</b> 🐑. ¿Me ayudas a ganar estrellas? Ora, lee la Biblia y conoce más de Dios conmigo.</div>
+ <div class="petrow">
+  <div class="acts">
+   <button class="act a1" data-m="orar">🙏 Orar</button>
+   <button class="act a2" data-m="leer">📖 Leer</button>
+   <button class="act a3" data-m="conocer">✨ Conocer a Dios</button>
+  </div>
+  <button class="lamb" id="lamb" aria-label="Copito, el corderito. Toca para que te hable">
+   <span class="score" id="score">0 ⭐</span>
+   <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="halo" cx="50" cy="44" r="46" fill="#f6b928" opacity=".35"/>
+    <ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".15"/>
+    <rect x="30" y="70" width="8" height="18" rx="4" fill="#4a3b36"/><rect x="62" y="70" width="8" height="18" rx="4" fill="#4a3b36"/>
+    <g fill="#fff" stroke="#e6dccb" stroke-width="2">
+     <circle cx="30" cy="62" r="14"/><circle cx="50" cy="66" r="16"/><circle cx="70" cy="62" r="14"/><circle cx="40" cy="52" r="13"/><circle cx="60" cy="52" r="13"/>
+     <circle cx="38" cy="26" r="9"/><circle cx="50" cy="22" r="10"/><circle cx="62" cy="26" r="9"/>
+    </g>
+    <ellipse cx="28" cy="38" rx="9" ry="5" fill="#f3c7b6" transform="rotate(-25 28 38)"/><ellipse cx="72" cy="38" rx="9" ry="5" fill="#f3c7b6" transform="rotate(25 72 38)"/>
+    <ellipse cx="50" cy="42" rx="17" ry="16" fill="#fbe6da"/>
+    <g class="open"><circle cx="43" cy="40" r="3.4" fill="#1f2340"/><circle cx="57" cy="40" r="3.4" fill="#1f2340"/><circle cx="44" cy="39" r="1.1" fill="#fff"/><circle cx="58" cy="39" r="1.1" fill="#fff"/></g>
+    <g class="closed" stroke="#1f2340" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M39 41q4 3 8 0"/><path d="M53 41q4 3 8 0"/></g>
+    <circle cx="38" cy="47" r="3" fill="#f5a6a6" opacity=".7"/><circle cx="62" cy="47" r="3" fill="#f5a6a6" opacity=".7"/>
+    <path d="M45 50q5 5 10 0" stroke="#1f2340" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M50 4l2.4 5 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#f6b928" class="halo"/>
+   </svg>
+  </button>
+ </div>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="mclose">Cerrar</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let stars=store.get('l11-stars',0);
+const lamb=$('#lamb'),bub=$('#bub');
+let bt;
+function say(t,ms=6000){bub.innerHTML=t;bub.hidden=false;clearTimeout(bt);if(ms)bt=setTimeout(()=>bub.hidden=true,ms)}
+function hop(){lamb.classList.remove('hop');void lamb.offsetWidth;lamb.classList.add('hop')}
+function paint(){$('#score').textContent=stars+' ⭐';lamb.classList.toggle('shine',stars>=30)}
+function add(n,t){stars+=n;store.set('l11-stars',stars);paint();hop();say((t||'¡Bien hecho!')+` <b>+${n} ⭐</b>`+(stars>=30?'<br>¡Ya brillo como la estrella de Belén! ✨':''))}
+paint();
+const cheers=['¡Me encanta estar contigo! 🐑','¿Sabías que Jesús también es llamado el Cordero de Dios? (Juan 1:29)','Los pastores cuidaban corderitos como yo la noche que nació Jesús.','¿Ya hablaste hoy con Dios? Él siempre te escucha.','Toca 📖 y leamos juntos la Biblia.'];
+let ci=0;lamb.onclick=()=>{hop();say(cheers[ci++%cheers.length])};
+
+/* Historia */
+const SC=[
+ {img:'img/escena-1-censo.jpg',t:'1. La noticia del censo',alt:'Un oficial señala mientras la gente lee el anuncio del censo',
+  p:['En Nazaret todos hablaban de lo mismo: el emperador César Augusto había ordenado contar a toda la gente de los países que formaban el Imperio Romano. Cada cliente que entraba a la carpintería de José traía el tema.','Los clientes mayores se quejaban por tener que viajar. Los más jóvenes, en cambio, pensaban que sería divertido ir al pueblo de donde venía su familia, reencontrarse con parientes lejanos y hacer amigos nuevos.','Esa noche José le contó la noticia a María. Como los dos eran descendientes del rey David, tendrían que viajar hasta <b>Belén</b>, la ciudad de David.'],
+  q:'Dios usó la orden de un emperador para cumplir lo que había prometido por medio del profeta (Miqueas 5:2). ¿Crees que Dios puede usar lo que pasa en tu vida para cumplir su plan?',
+  h:[[32,22,'Un oficial anuncia el decreto del emperador César Augusto.'],[85,20,'CENSO: era una lista para contar a toda la gente del Imperio Romano.'],[73,55,'Los más jóvenes pensaban que el viaje sería una aventura para conocer parientes.']]},
+ {img:'img/escena-2-posada.jpg',t:'2. No había lugar para ellos',alt:'José habla con un posadero mientras María, cansada, va sobre un burrito',
+  p:['Prepararse les llevó algunos días. Viajarían sin apuro y acamparían de noche. María no podía caminar los 120 kilómetros, y aun montada en un asno el viaje era incómodo: el bebé especial que esperaba crecía cada día y a veces le costaba mantener el equilibrio. José guiaba al animal por el terreno más parejo, esquivando piedras y hoyos.','Después de muchos días llegaron a Belén al anochecer. ¡Todas las posadas estaban llenas! Fueron de una a otra y nadie tenía lugar. Algunos les cerraban la puerta en la cara; otros les contestaban con amabilidad. María tenía ganas de llorar: estaba agotada.','José golpeó una puerta más. El posadero dijo que no, pero mientras cerraba vio a María y sintió compasión. No tenía cuartos, pero les ofreció pasar la noche en el establo. Allí estarían abrigados y secos, mucho mejor que en la calle, y aceptaron con gusto.','Esa noche nació el niño Jesús. No había cuna, así que José limpió un pesebre, el lugar donde comían los animales, lo llenó de paja e hizo una camita humilde. María envolvió con cuidado al bebé y lo acostó allí.'],
+  q:'El Rey del universo nació en un establo y durmió en el comedero de los animales. ¿Qué nos enseña eso acerca de cómo es Jesús?',
+  h:[[20,62,'José llama a una puerta tras otra buscando dónde descansar.'],[45,55,'El posadero no tenía cuartos, pero sintió compasión y ofreció su establo.'],[77,25,'María estaba cansadísima después de tantos días de viaje.'],[82,46,'¡El burrito cargó a María unos 120 km, entre piedras y hoyos!']]},
+ {img:'img/escena-3-pesebre.jpg',t:'3. ¡Noticias de gran gozo!',alt:'Los pastores adoran al niño Jesús en el pesebre',
+  p:['En los campos cerca de Belén, unos pastores estaban sentados alrededor de una fogata. Conversaban tranquilos y vigilaban las sombras, atentos a cualquier fiera que quisiera atacar a las ovejas. Hablaban del Mesías prometido, estudiaban las profecías y le pedían a Dios que lo enviara pronto. Estaban seguros de que el tiempo había llegado.','De repente, una luz deslumbrante iluminó el campo. Los pastores se taparon la cara llenos de miedo. Entonces oyeron una voz hermosísima. El ángel les dijo que no tuvieran miedo, porque traía una noticia admirable para ellos y para la gente de todas partes: ese día había nacido en Belén el Salvador del mundo. Lo encontrarían envuelto en pañales y acostado en un pesebre.','El cielo brilló todavía más, lleno de ángeles que alababan a Dios cantando: “Gloria a Dios en las alturas, y en la tierra paz”. Los pastores miraban sin poder hablar: nunca habían visto ni oído algo tan hermoso. Luego los ángeles desaparecieron y todo volvió a quedar oscuro y en silencio. Nadie quería romper ese momento… hasta que todos hablaron a la vez: “¡Vamos a Belén ahora mismo!”.','Dejaron las ovejas y salieron: primero caminando, después trotando y al final corriendo cuesta abajo. Querían comprobar que no era un sueño. Encontraron todo tal como el ángel había dicho: María y José contemplaban al bebé en el pesebre. Los pastores se arrodillaron, adoraron al niño y alabaron a Dios por su regalo asombroso.','De regreso a sus rebaños, les contaban a todos lo que habían visto: los ángeles, y el bebé que había venido a salvar al mundo. (El canto de los ángeles está en Lucas 2:14.)'],
+  q:'Los pastores no pudieron guardarse la noticia. ¿Cómo podrías contar tú hoy, con la misma alegría, que Jesús vino a salvarnos?',
+  h:[[30,45,'José y María miran con alegría a los visitantes inesperados.'],[50,25,'Los pastores dejaron sus ovejas y corrieron cuesta abajo para ver si era verdad.'],[52,72,'¡Aquí está! Envuelto en pañales y acostado en un pesebre, tal como dijo el ángel.']]}
+];
+$('#scenes').innerHTML=SC.map((s,i)=>`<article class="scene" id="sc${i}"><div class="pic"><img src="${s.img}" alt="${s.alt}" loading="lazy">${s.h.map((h,j)=>`<button class="hs" style="left:${h[0]}%;top:${h[1]}%" data-s="${i}" data-h="${j}" aria-label="Detalle ${j+1}">✦</button>`).join('')}</div><div class="tip" id="tip${i}">Toca un ✦ para descubrir algo.</div><div class="story"><h3>${s.t}</h3>${s.p.map(x=>`<p>${x}</p>`).join('')}<p class="think">💭 ${s.q}</p></div></article>`).join('');
+$('#dots').innerHTML=SC.map(()=>'<span></span>').join('');
+const scn=$('#scenes');let cur=0,found=new Set();
+function go(i){cur=Math.max(0,Math.min(SC.length-1,i));scn.scrollTo({left:scn.clientWidth*cur,behavior:'smooth'});dots()}
+function dots(){document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===cur))}
+scn.addEventListener('scroll',()=>{const i=Math.round(scn.scrollLeft/scn.clientWidth);if(i!==cur){cur=i;dots()}});
+$('#htog').onclick=e=>{const on=scn.classList.toggle('hideh');e.target.textContent=on?'Mostrar círculos':'Ocultar círculos'};
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);dots();
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(!$('#modal').hidden)return;const r=$('#historia').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}});
+scn.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;const s=+b.dataset.s,h=+b.dataset.h;b.classList.add('seen');$('#tip'+s).textContent=SC[s].h[h][2];found.add(s+'-'+h);
+ const total=SC.reduce((a,x)=>a+x.h.length,0);if(found.size===total&&!store.get('l11-hs',false)){store.set('l11-hs',true);add(3,'¡Encontraste todos los detalles de la historia!')}});
+
+/* Versículo */
+const V=['Porque','tanto','amó','Dios','al','mundo,','que','dio','a','su','Hijo','unigénito,','para','que','todo','el','que','cree','en','él','no','se','pierda,','sino','que','tenga','vida','eterna.'];
+let vi=0;
+function vstart(){vi=0;const sh=V.map((w,i)=>[w,i]).sort(()=>Math.random()-.5);$('#vchips').innerHTML=sh.map(([w,i])=>`<button class="chip" data-w="${w}">${w}</button>`).join('');vdraw();$('#vmsg').textContent=''}
+function vdraw(){$('#vtext').innerHTML=V.map((w,i)=>i<vi?w:'<span class="blank">&nbsp;</span>').join(' ')+' <small>(Juan 3:16)</small>'}
+$('#vchips').onclick=e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;if(c.dataset.w===V[vi]){c.disabled=true;vi++;vdraw();if(vi===V.length){$('#vmsg').textContent='¡Lo lograste! Ahora dilo de memoria 🎉';if(!store.get('l11-v',false)){store.set('l11-v',true);add(5,'¡Armaste Juan 3:16!')}}}else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad')}};
+$('#vreset').onclick=vstart;vstart();
+
+/* Ordenar */
+const EV=['César Augusto ordena un censo de todo el imperio.','José y María viajan unos 120 km hasta Belén.','Todas las posadas están llenas; un posadero ofrece el establo.','Jesús nace y María lo acuesta en un pesebre.','Un ángel anuncia a los pastores: ha nacido el Salvador.','Los pastores adoran a Jesús y cuentan la noticia a todos.'];
+let ord=EV.map((_,i)=>i).sort(()=>Math.random()-.5);
+function odraw(){$('#olist').classList.remove('done');$('#olist').innerHTML=ord.map((k,i)=>`<li><b>${i+1}</b><span>${EV[k]}</span><button data-u="${i}" aria-label="Subir">▲</button><button data-d="${i}" aria-label="Bajar">▼</button></li>`).join('')}
+$('#olist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!==undefined?i-1:i+1;if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];odraw();$('#omsg').textContent='';$('#ohb').textContent=''};
+$('#ocheck').onclick=()=>{const ok=ord.every((k,i)=>k===i);$('#omsg').textContent=ok?'¡Perfecto! Así ocurrió 🌟':'Casi... revisa otra vez.';if(ok){$('#olist').classList.add('done');if(!store.get('l11-o',false)){store.set('l11-o',true);add(3,'¡Ordenaste toda la historia!')}}};
+odraw();
+
+/* Preguntas */
+const Q=[
+ ['¿Por qué José y María viajaron a Belén?',['Para visitar a Elisabet','Por el censo del emperador','Para vender muebles','Para huir de Herodes'],1],
+ ['¿Dónde acostó María al bebé Jesús?',['En una cuna de oro','En la casa de un rey','En un pesebre','En una barca'],2],
+ ['¿Qué hacían los pastores antes de que apareciera el ángel?',['Dormían en sus casas','Cuidaban el rebaño y hablaban del Mesías','Viajaban a Jerusalén','Buscaban posada'],1],
+ ['¿Qué cantaron los ángeles?',['“Gloria a Dios en las alturas”','“Feliz cumpleaños”','“Despierten, pastores”','“Vamos a Egipto”'],0],
+ ['¿Qué hicieron los pastores después de ver a Jesús?',['Se quedaron callados','Volvieron a dormir','Contaron a todos la buena noticia','Se mudaron a Belén'],2]];
+let qi=0,qs=0,qh=0;
+const QH=['Lee de nuevo la escena 1: ¿qué había ordenado el emperador?','Escena 2: era el lugar donde comían los animales.','Escena 3: estaban junto a una fogata, cuidando algo... y conversando sobre alguien muy esperado.','Está en Lucas 2:14. Empieza alabando a Dios.','Escena 3, al final: ¡no se pudieron quedar callados!'];
+function qdraw(){const box=$('#quiz');if(qi>=Q.length){box.innerHTML=`<h3>¡Terminaste! Acertaste ${qs} de ${Q.length}</h3><p>${qs===Q.length?'¡Eres un experto como los pastores! 🐑':'Vuelve a leer la historia y prueba otra vez.'}</p><button class="btn" id="qagain">Jugar otra vez</button>`;$('#qagain').onclick=()=>{qi=0;qs=0;qdraw()};if(qs===Q.length&&!store.get('l11-q',false)){store.set('l11-q',true);add(5,'¡Todas las respuestas correctas!')}return}
+ const [p,o]=Q[qi];box.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p class="lbl" style="margin-top:12px">Pregunta ${qi+1} de ${Q.length}</p><h3>${p}</h3><div class="qopts">${o.map((x,i)=>`<button class="qopt" data-i="${i}">${x}</button>`).join('')}</div><div class="row"><button class="help" data-help="q">❓ ¿Cómo se juega?</button><button class="help" id="qhint">💡 Pista</button></div><p class="hintbox" id="qhb"></p>`;qh=0}
+$('#quiz').addEventListener('click',e=>{if(e.target.id!=='qhint')return;qh++;if(qh===1){$('#qhb').textContent='💡 '+QH[qi];say('Te doy una pista: '+QH[qi])}else{const w=[...document.querySelectorAll('.qopt')].filter(x=>!x.disabled&&+x.dataset.i!==Q[qi][2]);if(w.length>1){const x=w[Math.floor(Math.random()*w.length)];x.disabled=true;x.style.opacity=.35;$('#qhb').textContent='💡 Quité una respuesta incorrecta. ¡Ahora es más fácil!';say('Quité una respuesta que no es. ¡Tú puedes!')}else{$('#qhb').textContent='💡 Ya quedan solo dos opciones. ¡Piensa en la historia!'}}});
+$('#quiz').onclick=e=>{const b=e.target.closest('.qopt');if(!b||b.disabled)return;const ok=+b.dataset.i===Q[qi][2];document.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(+x.dataset.i===Q[qi][2])x.classList.add('ok')});if(!ok)b.classList.add('no');else qs++;setTimeout(()=>{qi++;qdraw()},1100)};
+qdraw();
+
+/* Acertijo */
+const CW=[['GRACIAS','7 letras: palabra que empieza con G y se usa para expresar gratitud'],['AL','2 letras: empieza con A; une “a” + “el”'],['PADRE','5 letras: empieza con P y es el abuelo de tu hijo']];
+$('#cw').innerHTML=CW.map(([w,c],i)=>`<label>${i+1}. ${c}<span class="cells" id="cw${i}">${[...w].map((_,j)=>`<input maxlength="1" aria-label="Letra ${j+1}" data-r="${i}" data-c="${j}">`).join('')}</span></label>`).join('');
+$('#cw').addEventListener('input',e=>{const t=e.target;if(t.value&&t.nextElementSibling)t.nextElementSibling.focus();const r=+t.dataset.r,row=$('#cw'+r);const v=[...row.querySelectorAll('input')].map(x=>x.value.toUpperCase()).join('');const ok=v===CW[r][0];row.classList.toggle('ok',ok);$('#b'+r).textContent=ok?CW[r][0].toLowerCase():'?';
+ if(CW.every((_,k)=>$('#cw'+k).classList.contains('ok'))&&!store.get('l11-c',false)){store.set('l11-c',true);add(3,'¡Resolviste el acertijo! Damos gracias al Padre.')}});
+
+/* Misión */
+const D=[
+ ['Domingo',['<b>Lee</b> la historia “Gozo para ti y para mí”.','<b>Aprende:</b> comienza a memorizar Juan 3:16.','<b>Ora:</b> pide a Dios que te ayude a encontrar algo nuevo en esta historia.']],
+ ['Lunes',['<b>Lee</b> Lucas 2:1-7.','<b>Piensa:</b> ¿crees que María sabía en qué condiciones nacería su bebé?','<b>Canta</b> tu himno favorito sobre el nacimiento de Jesús.','<b>Ora:</b> escribe en tu diario de estudio de la Biblia una oración de alabanza a Jesús por nacer para salvarte.']],
+ ['Martes',['<b>Lee</b> Lucas 2:8-14.','<b>Piensa:</b> ¿por qué los pastores recibieron un anuncio especial? ¿Por qué la noticia era de gran gozo para todos?','<b>Crea</b> una escena de la Natividad con materiales de tu casa y ponla donde tu familia la vea.','<b>Ora:</b> pide a Dios que te ayude a ser una señal que muestre a otros dónde está Jesús.']],
+ ['Miércoles',['<b>Lee</b> Lucas 2:15-16.','<b>Piensa:</b> ¿alguna vez una buena noticia te hizo querer verla con tus propios ojos? ¿Qué sentiste? ¿Qué hiciste? Escríbelo en tu diario.','<b>Comparte:</b> con permiso de tus padres, invita a alguien a cenar el viernes y al culto familiar, y comparte con esa persona alguna buena noticia. Puedes regalarle tu escena de la Natividad.','<b>Ora:</b> pide a Dios el deseo de conocer a Jesús con el mismo entusiasmo de los pastores.']],
+ ['Jueves',['<b>Lee</b> Lucas 2:17-20, Isaías 40:9 y 52:7.','<b>Imagina</b> a los pastores corriendo por Belén de noche con la noticia: ¿qué ves, oyes, sientes y hueles?','<b>Escribe</b> el versículo dentro del contorno de un pie dibujado en papel; pon tu nombre en lugar de “pastores” y cuenta una vez que hablaste de Jesús a alguien.','<b>Ora:</b> pide ideas para contar la historia de Jesús con tanto gozo como los pastores.']],
+ ['Viernes',['<b>Canta</b> cantos de Navidad para empezar el culto familiar.','<b>Lee</b> Lucas 2:1-20.','<b>Da:</b> regala la escena de la Natividad a la persona que invitaste.','<b>Ora:</b> agradece a Dios por tu invitado y alábalo por la buena noticia del nacimiento de su Hijo.']],
+ ['Sábado',['<b>Realiza</b> el acertijo de la semana (en esta página, “Gozosos le adoramos”).','<b>Comparte</b> en la Escuela Sabática lo que aprendiste.']]];
+let done=store.get('l11-days',[]);
+function ddraw(){$('#days').innerHTML=D.map(([d,t],i)=>`<div class="day ${done.includes(i)?'done':''}"><h3>${d}</h3><ul style="margin:0;padding-left:18px;font-size:16px">${t.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${done.includes(i)?'ghost':''}" data-d="${i}">${done.includes(i)?'✓ ¡Hecho!':'Lo hice'}</button></div>`).join('')}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.d;if(done.includes(i)){done=done.filter(x=>x!==i);stars=Math.max(0,stars-2);store.set('l11-stars',stars);paint()}else{done.push(i);add(2,`¡Misión del ${D[i][0].toLowerCase()} cumplida!`)}store.set('l11-days',done);ddraw()};
+ddraw();
+
+/* Compartir */
+function sdraw(){$('#pto').textContent='¡Hola'+($('#sto').value?', '+$('#sto').value:'')+'!';$('#pmsg').textContent=$('#smsg').value;$('#pfrom').textContent=$('#sfrom').value?'Con cariño, '+$('#sfrom').value:''}
+['sto','smsg','sfrom'].forEach(id=>$('#'+id).addEventListener('input',sdraw));sdraw();
+$('#scopy').onclick=async()=>{const t=`${$('#pto').textContent}\n${$('#smsg').value}\n“Porque tanto amó Dios al mundo, que dio a su Hijo unigénito, para que todo el que cree en él no se pierda, sino que tenga vida eterna” (Juan 3:16).\n${$('#pfrom').textContent}`;try{await navigator.clipboard.writeText(t);$('#smsgok').textContent='¡Copiado!';if(!store.get('l11-s',false)){store.set('l11-s',true);add(2,'¡Como los pastores, compartes la buena noticia!')}}catch(e){$('#smsgok').textContent='No se pudo copiar; selecciona el texto de la tarjeta.'}};
+
+/* Ayudas y pistas */
+const HELP={v:['¿Cómo se juega? · Versículo','<p>Las palabras de Juan 3:16 están mezcladas. Tócalas <b>en el orden correcto</b>, una por una, y el versículo se irá formando arriba.</p><p>Si tocas una palabra equivocada, se sacude. ¡No pasa nada, prueba otra!</p><p>¿Te trabaste? Toca <b>💡 Pista</b>: la primera vez te digo cómo empieza la palabra; la segunda, la ilumino para ti.</p>'],
+ o:['¿Cómo se juega? · Ordena la historia','<p>Usa <b>▲</b> para subir y <b>▼</b> para bajar cada suceso, hasta que queden en el orden en que pasaron.</p><p>Cuando creas que está listo, toca <b>¡Revisar!</b></p><p>Con <b>💡 Pista</b> te muestro cuál está fuera de lugar y cuál debería ir ahí.</p>'],
+ q:['¿Cómo se juega? · Preguntas','<p>Lee la pregunta y toca la respuesta que creas correcta. Verde es correcto; rojo, incorrecto.</p><p><b>💡 Pista</b>: la primera vez te recuerdo en qué parte de la historia está la respuesta; la segunda, quito una respuesta equivocada.</p>'],
+ c:['¿Cómo se juega? · Acertijo','<p>Lee cada pista y escribe una letra en cada casilla. Cuando la palabra está bien, se pone verde y aparece en el versículo.</p><p><b>💡 Pista</b> escribe por ti la siguiente letra que falta o que está mal.</p>']};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){const [t,x]=HELP[b.dataset.help];open(t,x)}});
+let vh=0;
+$('#vhint').onclick=()=>{if(vi>=V.length)return;const w=V[vi];vh++;document.querySelectorAll('.chip.hint').forEach(c=>c.classList.remove('hint'));
+ if(vh%2===1){const t=`La palabra que sigue empieza con “${w[0].toUpperCase()}” y tiene ${w.replace(/[,.]/g,'').length} letras.`;$('#vhb').textContent='💡 '+t;say(t)}
+ else{const c=[...document.querySelectorAll('.chip')].find(c=>!c.disabled&&c.dataset.w===w);if(c){c.classList.add('hint');c.scrollIntoView({block:'nearest',behavior:'smooth'})}$('#vhb').textContent='💡 ¡Mira la palabra que brilla!';say('¡Te ilumino la palabra que sigue! ✨')}};
+$('#vchips').addEventListener('click',()=>{vh=0;$('#vhb').textContent=''},true);
+$('#ohint').onclick=()=>{const i=ord.findIndex((k,j)=>k!==j);if(i<0){$('#ohb').textContent='💡 ¡Ya está todo en orden! Toca ¡Revisar!';return}
+ document.querySelectorAll('.order li').forEach((li,j)=>li.classList.toggle('hint',j===i));const t=`El suceso número ${i+1} no está en su lugar. Ahí va: “${EV[i]}”`;$('#ohb').textContent='💡 '+t;say('Mira el que brilla. '+t,8000)};
+$('#chint').onclick=()=>{for(let r=0;r<CW.length;r++){const ins=[...$('#cw'+r).querySelectorAll('input')];const j=ins.findIndex((x,k)=>x.value.toUpperCase()!==CW[r][0][k]);if(j>=0){ins[j].value=CW[r][0][j];ins[j].dispatchEvent(new Event('input',{bubbles:true}));ins[j].focus();const t=`Puse la letra “${CW[r][0][j]}” en la palabra ${r+1}.`;$('#chb').textContent='💡 '+t;say(t);return}}$('#chb').textContent='💡 ¡Ya completaste todo!'};
+
+/* Mascota: Orar, Leer, Conocer */
+const modal=$('#modal');
+function open(t,h){$('#mt').textContent=t;$('#mb').innerHTML=h;modal.hidden=false;$('#mclose').focus()}
+function close(){modal.hidden=true;lamb.classList.remove('pray');clearInterval(timer)}
+$('#mclose').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+let timer;
+const PR={gracias:['Dar gracias','Querido Jesús, gracias por venir a este mundo como un bebé para salvarme. Gracias por...'],pedir:['Pedir ayuda','Señor, como los pastores, quiero conocerte mejor. Ayúdame hoy con...'],otros:['Orar por alguien','Padre celestial, quiero que ___ también conozca la buena noticia de Jesús. Por favor...']};
+const READ=[['Lucas 2:7','Y dio a luz a su hijo primogénito, y lo envolvió en pañales, y lo acostó en un pesebre, porque no había lugar para ellos en el mesón.'],['Lucas 2:10','Y el ángel les dijo: No temáis; porque he aquí os doy nuevas de gran gozo, que será para todo el pueblo.'],['Lucas 2:11','Que os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor.'],['Lucas 2:14','¡Gloria en las alturas a Dios, y en la tierra paz, buena voluntad para con los hombres!'],['Lucas 2:16','Y vinieron apresuradamente, y hallaron a María, y a José, y al niño acostado en el pesebre.'],['Lucas 2:20','Y se volvieron los pastores glorificando y alabando a Dios de todas las cosas que habían oído y visto.']];
+const KNOW=[['Dios cumple sus promesas','Siglos antes, el profeta dijo que el Salvador nacería en Belén (Miqueas 5:2). ¡Y así fue!'],['Dios ama a los sencillos','La primera noticia no fue para reyes, sino para pastores humildes que esperaban al Mesías.'],['Dios nos da su mejor regalo','Jesús es el regalo de Dios para ti. Solo tienes que aceptarlo (Juan 3:16).'],['Dios está con nosotros','Jesús también se llama Emanuel: “Dios con nosotros” (Mateo 1:23).'],['Dios trae gozo','La noticia del ángel era de “gran gozo para todo el pueblo”. ¡Eso te incluye a ti!']];
+let readSeen=store.get('l11-read',[]),knowSeen=store.get('l11-know',[]);
+document.querySelector('.acts').onclick=e=>{const m=e.target.closest('.act')?.dataset.m;if(!m)return;
+ if(m==='orar'){open('🙏 Hablemos con Dios',`<p>¿Cómo quieres orar hoy?</p><div class="flip">${Object.entries(PR).map(([k,v])=>`<button class="fc" data-p="${k}">${v[0]}</button>`).join('')}</div><div id="pz"></div>`);
+  $('#mb').onclick=ev=>{const b=ev.target.closest('[data-p]');if(b){lamb.classList.add('pray');let s=30;$('#pz').innerHTML=`<p style="margin-top:14px"><b>Puedes empezar así:</b><br><i>${PR[b.dataset.p][1]}</i></p><p>Cierra los ojos y habla con Dios con tus propias palabras. Copito ora contigo.</p><div class="ring" id="pt">${s}</div><button class="btn" id="amen" style="width:100%">Amén</button>`;clearInterval(timer);timer=setInterval(()=>{s--;const el=$('#pt');if(el)el.textContent=s>0?s:'🙏';if(s<=0)clearInterval(timer)},1000);
+   $('#amen').onclick=()=>{close();add(3,'¡Amén! A Dios le encanta escucharte.')}}}}
+ if(m==='leer'){const i=readSeen.length%READ.length;const [r,t]=READ[i];open('📖 Leamos la Biblia',`<p class="lbl">${r} (RV 1909)</p><p class="verse">${t}</p><p>Léelo en voz alta. ¿Qué palabra te gustó más?</p><button class="btn" id="rd" style="width:100%">¡Lo leí!</button>`);
+  $('#rd').onclick=()=>{readSeen.push(i);store.set('l11-read',readSeen);close();add(2,`¡Leíste ${r}! Vuelve a tocar 📖 para el siguiente.`)}}
+ if(m==='conocer'){open('✨ ¿Cómo es Dios?',`<p>Toca cada tarjeta para descubrir algo de Dios en esta historia.</p><div class="flip">${KNOW.map(([a,b],i)=>`<button class="fc" data-k="${i}"><b>${knowSeen.includes(i)?'✓ ':''}${a}</b><span ${knowSeen.includes(i)?'':'hidden'}><br>${b}</span></button>`).join('')}</div>`);
+  $('#mb').onclick=ev=>{const b=ev.target.closest('[data-k]');if(!b)return;const i=+b.dataset.k;b.querySelector('span').hidden=false;if(!knowSeen.includes(i)){knowSeen.push(i);store.set('l11-know',knowSeen);b.querySelector('b').textContent='✓ '+KNOW[i][0];add(1,KNOW[i][0]+'.')}}}
+};
+setTimeout(()=>bub.hidden=true,9000);
+}
+</script>
+</body>
+</html>
